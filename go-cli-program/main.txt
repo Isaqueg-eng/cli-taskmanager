@@ -1,0 +1,32 @@
+package main
+
+import (
+	"fmt"
+	"net/http"
+)
+
+var yes string = ""
+
+var	trash = "take out the trash"
+var	mkfood  = "make food"
+var taskItems = []string{mkfood, trash}
+
+func main() {
+	http.HandleFunc("/hello-user", helloUser)
+	http.HandleFunc("/show-tasks", showTasks)
+	http.ListenAndServe(":9000", nil)
+}
+
+func helloUser(writer http.ResponseWriter,  request *http.Request) {
+    // We send HTML instead of just plain text
+    fmt.Fprint(writer, "<h1>Welcome!</h1>")
+    fmt.Fprint(writer, "<a href='/show-tasks'>View my Tasks</a>")
+}
+
+
+func showTasks(writer http.ResponseWriter, request *http.Request){
+	for _, task := range taskItems {
+		fmt.Fprintln(writer, task)
+	}	
+
+}

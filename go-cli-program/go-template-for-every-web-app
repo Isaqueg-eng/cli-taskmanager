@@ -1,0 +1,20 @@
+package main
+
+import (
+    "fmt"
+    "net/http"
+)
+
+// 1. Create the Logic
+func welcome(w http.ResponseWriter, r *http.Request) {
+    fmt.Fprint(w, "You reached the server!")
+}
+
+func main() {
+    // 2. Set the Routes
+    http.HandleFunc("/", welcome)
+
+    // 3. Start the Server
+    fmt.Println("Server is live on http://localhost:8080")
+    http.ListenAndServe(":8080", nil)
+}
